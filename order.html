@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff"><title>Order &amp; Bill | THE GRAND CHOLA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script defer src="js/data.js"></script><script defer src="js/app.js"></script>
+</head>
+<body data-page="order">
+  <header id="site-header"></header>
+  <main class="container page-main">
+    <section class="order-hero-banner"><p class="eyebrow">Good food is on its way</p><h1>Your table, <em>your tradition.</em></h1><p>Choose your dining style and let our kitchen prepare something memorable.</p></section>
+    <ol class="order-progress" aria-label="Order progress">
+      <li class="active" data-order-step="1" aria-current="step"><span>1</span><strong>Review Cart &amp; Details</strong></li>
+      <li data-order-step="2"><span>2</span><strong>Secure Payment</strong></li>
+      <li data-order-step="3"><span>3</span><strong>Digital Tax Invoice</strong></li>
+    </ol>
+    <section class="meal-upsell">
+      <div class="upsell-heading"><div><p class="eyebrow">A little something extra</p><h2>Complete your <em>meal.</em></h2></div><a href="menu.html" class="text-link">View menu →</a></div>
+      <div id="meal-upsell-items" class="upsell-items"></div>
+    </section>
+    <div class="order-layout">
+      <section class="panel order-details-panel">
+        <h2>How would you like to dine?</h2>
+        <div class="mode-options" role="radiogroup" aria-label="Order mode">
+          <label class="mode-option"><input type="radio" name="order-mode" value="delivery" checked><span class="mode-icon">⌂</span><strong>Home delivery</strong><small>To your doorstep</small></label>
+          <label class="mode-option"><input type="radio" name="order-mode" value="takeaway"><span class="mode-icon">▣</span><strong>Takeaway pickup</strong><small>Ready when you are</small></label>
+          <label class="mode-option"><input type="radio" name="order-mode" value="dine-in"><span class="mode-icon">♧</span><strong>Dine-in</strong><small>At your table</small></label>
+        </div>
+        <div class="delivery-zone-note"><span>✦</span><div><strong>Chennai delivery zones</strong><p>35-minute express delivery in central Chennai. Delivery is complimentary on food orders above ₹499.</p></div></div>
+        <div class="packaging-assurance">
+          <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Freshly prepared takeaway meal in secure packaging" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%23f3e7d3%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23704b25%22 font-size=%2232%22 font-family=%22Arial%22%3EThe Grand Chola%3C/text%3E%3C/svg%3E'">
+          <div><strong>Sealed with care.</strong><p>Eco-conscious, spill-proof containers are sealed for hygiene and packed in insulated hot boxes to keep every meal warm on its journey.</p><span>♧ Responsible materials · ✓ Tamper-evident seal · ♨ Hot-box delivery</span></div>
+        </div>
+        <form id="customer-form" class="customer-form">
+          <h2>Your details</h2>
+          <div class="form-grid">
+            <label class="field"><span>Full name</span><input name="name" autocomplete="name" required placeholder="e.g. Ananya Kumar"></label>
+            <label class="field"><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number"></label>
+            <label id="location-field" class="field full-field"><span id="location-label">Delivery address</span><input name="location" required placeholder="House / street / area"></label>
+            <label class="field full-field"><span>Cooking notes <small>(optional)</small></span><textarea name="notes" rows="3" placeholder="Less spicy, no onion..."></textarea></label>
+          </div>
+        </form>
+      </section>
+      <aside class="panel bill-panel">
+        <h2>Order summary</h2>
+        <div id="order-items" class="order-items"></div>
+        <div id="empty-cart-message" class="empty-state hidden"><span>✦</span><h3>Your cart is waiting</h3><p>Add a favourite from our menu to get started.</p><a class="button button-primary" href="menu.html">Browse menu</a></div>
+        <div id="bill-content">
+          <div class="promo-row"><input id="promo-code" type="text" placeholder="Promo code" aria-label="Promo code"><button id="apply-promo" class="button button-small button-outline" type="button">Apply</button></div>
+          <p id="promo-message" class="form-message" aria-live="polite"></p>
+          <div id="bill-breakdown" class="bill-breakdown"></div>
+          <button id="proceed-payment" class="button button-primary button-wide" type="button">Proceed to payment <span>→</span></button>
+          <p class="secure-note">Taxes calculated as per applicable GST rates.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff"><title>Guest Feedback | THE GRAND CHOLA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script defer src="js/data.js"></script><script defer src="js/app.js"></script>
+</head>
+<body data-page="feedback">
+  <header id="site-header"></header>
+  <main class="container page-main">
+    <section class="hospitality-banner">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Warm restaurant hospitality and table service" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%23f3e7d3%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23704b25%22 font-size=%2232%22 font-family=%22Arial%22%3EThe Grand Chola%3C/text%3E%3C/svg%3E'">
+      <div><p class="eyebrow">Our guests are always family</p><h1>Hospitality that <em>feels like home.</em></h1><p>Your words help us preserve the warmth and care behind every meal.</p></div>
+    </section>
+    <section class="service-promises">
+      <div class="section-heading"><div><p class="eyebrow">Our promise at every table</p><h2>Meet our hospitality &amp; <em>service promise.</em></h2></div></div>
+      <div class="promise-grid">
+        <article><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Warmly lit dining room prepared to welcome guests" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%23f3e7d3%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23704b25%22 font-size=%2232%22 font-family=%22Arial%22%3EThe Grand Chola%3C/text%3E%3C/svg%3E'"><span>01</span><h3>Warm Tamil Virundhombal</h3><p>Every guest is welcomed as family, with a place at our table and a generous meal.</p></article>
+        <article><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Attentive restaurant service in a welcoming dining hall" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%23f3e7d3%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23704b25%22 font-size=%2232%22 font-family=%22Arial%22%3EThe Grand Chola%3C/text%3E%3C/svg%3E'"><span>02</span><h3>Attentive &amp; Courteous Servers</h3><p>Thoughtful, unhurried help from the first welcome to the last cup of coffee.</p></article>
+        <article><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Authentic South Indian banana-leaf meal served fresh" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%23f3e7d3%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23704b25%22 font-size=%2232%22 font-family=%22Arial%22%3EThe Grand Chola%3C/text%3E%3C/svg%3E'"><span>03</span><h3>Authentic Taste, Every Time</h3><p>Fresh spice, traditional recipes and the same careful preparation at each visit.</p></article>
+      </div>
+    </section>
+    <section class="page-intro"><p class="eyebrow">Your voice matters</p><h1>Tell us <em>how we did.</em></h1><p>Your feedback helps us make every meal more memorable.</p></section>
+    <div class="feedback-layout">
+      <section class="panel feedback-form-panel">
+        <form id="feedback-form">
+          <div class="form-grid">
+            <label class="field"><span>Your name</span><input name="name" required placeholder="Name"></label>
+            <label class="field"><span>Dish you enjoyed <small>(optional)</small></span><select name="dish"><option value="">Select a dish</option></select></label>
+          </div>
+          <div id="rating-widgets" class="rating-widgets"></div>
+          <label class="field"><span>Your review</span><textarea name="review" required rows="5" minlength="8" placeholder="Tell us about your experience..."></textarea></label>
+          <button class="button button-primary" type="submit">Submit feedback <span>→</span></button>
+          <p id="feedback-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+      <aside class="feedback-score-panel">
+        <p class="eyebrow">The guest verdict</p><h2>Our ratings,<br><em>your words.</em></h2>
+        <div id="feedback-scoreboard" class="feedback-scoreboard"></div>
+        <div id="rating-breakdown" class="rating-breakdown"></div>
+      </aside>
+    </div>
+    <section class="section guest-reviews">
+      <div class="section-heading"><div><p class="eyebrow">Guest voices from around Tamil Nadu</p><h2>Guest <em>stories.</em></h2></div></div>
+      <div id="feedback-feed" class="review-feed"></div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

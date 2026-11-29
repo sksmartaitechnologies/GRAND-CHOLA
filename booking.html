@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2c1810"><title>Book a Table | THE GRAND CHOLA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script defer src="js/data.js"></script><script defer src="js/app.js"></script>
+</head>
+<body data-page="booking">
+  <header id="site-header"></header>
+  <main class="container page-main booking-main">
+    <section class="booking-hero">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Warmly lit restaurant dining room ready to welcome guests" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%23f3e7d3%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23704b25%22 font-size=%2232%22 font-family=%22Arial%22%3EThe Grand Chola%3C/text%3E%3C/svg%3E'">
+      <div class="booking-hero-copy"><p class="eyebrow">A seat at our table awaits</p><h1>Reserve Your Royal Dining Experience</h1><p>Choose your setting, find a table and leave the details to our hospitality team.</p><a class="button button-gold" href="#table-selector">Find your table <span>↓</span></a></div>
+    </section>
+
+    <section class="infrastructure-section">
+      <div class="section-heading"><div><p class="eyebrow">Find your favourite corner</p><h2>Spaces for every <em>occasion.</em></h2></div></div>
+      <div class="infrastructure-grid">
+        <article class="infrastructure-card"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Elegant air-conditioned family dining hall" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%23f3e7d3%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23704b25%22 font-size=%2232%22 font-family=%22Arial%22%3EThe Grand Chola%3C/text%3E%3C/svg%3E'"><div class="infrastructure-copy"><span class="space-tag">CLIMATE CONTROLLED</span><h3>Royal AC Family Dining Hall</h3><p>Comfortable cushioned seating and warm Chola brass details — ideal for family dinners and corporate dining.</p></div></article>
+        <article class="infrastructure-card"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Open courtyard dining space with warm natural light" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%23f3e7d3%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23704b25%22 font-size=%2232%22 font-family=%22Arial%22%3EThe Grand Chola%3C/text%3E%3C/svg%3E'"><div class="infrastructure-copy"><span class="space-tag warm-space">OPEN AIR</span><h3>Traditional Courtyard Non-AC Dining</h3><p>A breezy heritage courtyard with natural ventilation and authentic banana-leaf table service.</p></div></article>
+        <article class="infrastructure-card"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Private dining lounge set for a celebration" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%23f3e7d3%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23704b25%22 font-size=%2232%22 font-family=%22Arial%22%3EThe Grand Chola%3C/text%3E%3C/svg%3E'"><div class="infrastructure-copy"><span class="space-tag">PRIVATE CELEBRATIONS</span><h3>Chola Private Banquet &amp; Celebration Lounge</h3><p>An acoustic-insulated AC VIP hall for birthdays, anniversaries and family gatherings up to 40 guests.</p></div></article>
+      </div>
+      <div class="amenity-strip" aria-label="Dining amenities"><span>♧ Valet Parking</span><span>♿ Wheelchair Accessible</span><span>✦ High Chairs for Kids</span><span>♫ Live Traditional Music on Weekends</span><span>◈ Private Family Cabins</span></div>
+    </section>
+
+    <section id="table-selector" class="table-booking-section">
+      <div class="section-heading"><div><p class="eyebrow">Choose your seat</p><h2>Our dining <em>tables.</em></h2></div><p class="booking-live-note"><span class="live-dot"></span> Availability updates live</p></div>
+      <div id="table-filters" class="table-filters" role="group" aria-label="Filter tables by environment">
+        <button type="button" class="table-filter active" data-table-filter="all">All Tables</button>
+        <button type="button" class="table-filter" data-table-filter="ac">AC Dining Tables</button>
+        <button type="button" class="table-filter" data-table-filter="non-ac">Non-AC Dining Tables</button>
+      </div>
+      <div id="tables-grid" class="tables-grid"></div>
+    </section>
+
+    <section class="reservation-policy">
+      <div class="section-heading"><div><p class="eyebrow">Plan your gathering</p><h2>Good to <em>know.</em></h2></div></div>
+      <div class="policy-grid">
+        <article><span>01</span><h3>Peak dining hours</h3><p>Friday evenings and weekend lunch are especially lively. Reserve ahead for your preferred time.</p></article>
+        <article><span>02</span><h3>15-minute table hold</h3><p>We hold a reservation for 15 minutes after the scheduled time, then welcome the next waiting party.</p></article>
+        <article><span>03</span><h3>Groups of 15+ guests</h3><p>Family celebrations and corporate bookings are welcome. Contact our events team to arrange a tailored menu.</p></article>
+      </div>
+    </section>
+
+    <section id="reservation-panel" class="panel reservation-panel">
+      <div class="reservation-intro"><p class="eyebrow">Your evening, thoughtfully arranged</p><h2>Reservation <em>details.</em></h2><p>Select an available table above to continue.</p></div>
+      <form id="reservation-form" class="reservation-form">
+        <input type="hidden" name="tableId">
+        <div class="form-grid">
+          <label class="field"><span>Table number</span><input name="tableNumber" readonly required placeholder="Choose a table"></label>
+          <label class="field"><span>Seats</span><input name="seats" readonly required placeholder="—"></label>
+          <label class="field"><span>Dining area</span><input name="environment" readonly required placeholder="—"></label>
+          <label class="field"><span>Full name</span><input name="name" autocomplete="name" required placeholder="Your name"></label>
+          <label class="field"><span>Mobile number</span><input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" required placeholder="10-digit mobile number"></label>
+          <label class="field"><span>Date</span><input name="date" type="date" required></label>
+          <label class="field"><span>Time slot</span><select name="time" required><option value="">Choose a time</option><option>11:00 AM</option><option>12:30 PM</option><option>02:00 PM</option><option>04:00 PM</option><option>06:00 PM</option><option>07:30 PM</option><option>09:00 PM</option><option>10:00 PM</option></select></label>
+          <label class="field full-field"><span>Occasion / notes <small>(optional)</small></span><textarea name="notes" rows="3" placeholder="Birthday, anniversary, high chair request..."></textarea></label>
+        </div>
+        <div class="reservation-submit-row"><p id="booking-form-message" class="form-message" aria-live="polite"></p><button class="button button-gold" type="submit">Confirm reservation <span>→</span></button></div>
+      </form>
+    </section>
+  </main>
+  <div id="booking-modal" class="booking-modal hidden" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="booking-modal-card"><span class="booking-check">✓</span><p class="eyebrow">Reservation confirmed</p><h2 id="booking-modal-title">Thanks for booking! Have a nice day.</h2><p class="booking-modal-subtext">Your table reservation at THE GRAND CHOLA is confirmed. Our hospitality team looks forward to welcoming you.</p><div id="booking-confirmation-summary" class="booking-confirmation-summary"></div><button id="booking-done" class="button button-gold" type="button">Done</button></div>
+  </div>
+  <footer id="site-footer"></footer>
+</body>
+</html>
