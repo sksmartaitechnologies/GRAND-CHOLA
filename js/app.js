@@ -56,23 +56,41 @@
 
   function renderChrome() {
     const page = document.body.dataset.page;
+    const activePage = page === 'checkout' ? 'order' : page;
     const header = document.getElementById('site-header');
     const footer = document.getElementById('site-footer');
     if (header) {
       const links = [
         ['home', 'index.html', 'Home'], ['menu', 'menu.html', 'Menu'],
         ['booking', 'booking.html', 'Book a Table'],
-        ['order', 'order.html', `Order &amp; Bill <span class="cart-pill-count" id="cart-count">${cartCount()}</span><span class="cart-pill-total" id="cart-total">${currency(cartTotal())}</span>`],
+        ['order', 'order.html', 'Order &amp; Bill'],
         ['feedback', 'feedback.html', 'Feedback'], ['admin', 'admin.html', 'Admin']
       ];
       header.className = 'site-header';
-      header.innerHTML = `<div class="announcement-strip">Open Daily: 11:00 AM – 11:00 PM <span>·</span> Free Delivery above ${currency(499)} <span>·</span> Use Code CHOLA10 for 10% OFF</div><div class="nav-inner"><a class="brand" href="index.html" aria-label="The Grand Chola home"><span class="brand-mark">ச</span><span><span class="brand-name">THE GRAND CHOLA</span><span class="brand-tagline">Authentic Tamil Nadu Veg &amp; Non-Veg</span></span></a><button type="button" class="mobile-menu-button" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="main-nav" aria-label="Main navigation">${links.map(([id, href, label]) => `<a class="${page === id ? 'current' : ''} ${id === 'order' ? 'nav-cart-link' : ''}" href="${href}">${label}</a>`).join('')}</nav></div>`;
+      header.innerHTML = `<div class="announcement-strip">Open Daily: 11:00 AM – 11:00 PM <span>·</span> Free Delivery above ${currency(499)} <span>·</span> Use Code CHOLA10 for 10% OFF</div><div class="nav-inner"><a class="brand" href="index.html" aria-label="The Grand Chola home"><span class="brand-mark">ச</span><span class="brand-copy"><span class="brand-name">THE GRAND CHOLA</span><span class="brand-tagline">Authentic Tamil Nadu Veg &amp; Non-Veg</span></span></a><nav class="main-nav" id="main-navigation" aria-label="Main navigation">${links.map(([id, href, label]) => `<a class="${activePage === id ? 'current' : ''}" href="${href}"${activePage === id ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav><div class="header-actions"><a class="header-cart-link" href="order.html" aria-label="View cart, ${cartCount()} items, total ${currency(cartTotal())}">Cart <span class="cart-pill-count" id="cart-count">${cartCount()}</span><span class="cart-pill-total" id="cart-total">${currency(cartTotal())}</span></a><button type="button" class="mobile-menu-button" aria-label="Open navigation menu" aria-controls="main-navigation" aria-expanded="false">☰</button></div></div>`;
       const menuButton = header.querySelector('.mobile-menu-button');
+      const nav = header.querySelector('.main-nav');
+      const closeMenu = () => {
+        nav.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation menu');
+        menuButton.textContent = '☰';
+      };
       menuButton.addEventListener('click', () => {
-        const nav = header.querySelector('.main-nav');
-        const open = nav.classList.toggle('is-open');
+        const open = !nav.classList.contains('is-open');
+        nav.classList.toggle('is-open', open);
         menuButton.setAttribute('aria-expanded', String(open));
-        menuButton.textContent = open ? '×' : '☰';
+        menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        menuButton.textContent = open ? 'Close ✕' : '☰';
+      });
+      nav.addEventListener('click', event => {
+        if (event.target.closest('a')) closeMenu();
+      });
+      document.addEventListener('click', event => {
+        if (!nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 900) closeMenu();
       });
     }
     if (footer) {
@@ -85,6 +103,8 @@
     const total = document.getElementById('cart-total');
     if (badge) badge.textContent = cartCount();
     if (total) total.textContent = currency(cartTotal());
+    const cartLink = document.querySelector('.header-cart-link');
+    if (cartLink) cartLink.setAttribute('aria-label', `View cart, ${cartCount()} items, total ${currency(cartTotal())}`);
     updateMiniCart();
   }
   function updateMiniCart() {
